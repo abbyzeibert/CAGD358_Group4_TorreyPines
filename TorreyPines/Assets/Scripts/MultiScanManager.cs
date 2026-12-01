@@ -53,10 +53,10 @@ public class MultiScanManager : MonoBehaviour
         {
             UpdateTrackedImage(trackedImage);
         }
-        foreach (ARTrackedImage trackedImage in eventArgs.added)
+        /*foreach (ARTrackedImage trackedImage in eventArgs.added)
         {
            UpdateTrackedImage(trackedImage);
-        }
+        }*/
     }
     private void UpdateTrackedImage(ARTrackedImage trackedImage)
     {
@@ -74,6 +74,8 @@ public class MultiScanManager : MonoBehaviour
         {
             arObjects[prevName].gameObject.SetActive(false);
         }
+        Debug.Log("Objects!!:");
+        Debug.Log(arObjects.ToString());
         arObjects[trackedImage.referenceImage.name].gameObject.SetActive(true);
         arObjects[trackedImage.referenceImage.name].transform.position = trackedImage.transform.position;
         arObjects[trackedImage.referenceImage.name].transform.rotation = trackedImage.transform.rotation;
