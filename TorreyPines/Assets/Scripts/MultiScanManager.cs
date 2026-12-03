@@ -63,6 +63,7 @@ public class MultiScanManager : MonoBehaviour
         if (trackedImage == null) return;
         /*if (trackedImage.trackingState is TrackingState.Limited or TrackingState.None)
         {
+            arObjects[trackedImage.referenceImage.name].gameObject.SetActive(false);
         }
         */
         //Currently some error with switching images, loaded first fine, then covered first and scanned
@@ -70,7 +71,7 @@ public class MultiScanManager : MonoBehaviour
         //Then couldn't swap back to first, no flickering or anything.  Should try printing prevname and stuff..
         //Update: Only cottontail causes this?  Swapping between deer and coyote worked fine, swapping to cottontail fine
         //But can't scan other codes once on cottontail??  Unsure whats causing this, needs further testing.
-        if (prevName != "None" && trackedImage.referenceImage.name != prevName)
+        /*if (prevName != "None" && trackedImage.referenceImage.name != prevName)
         {
             arObjects[prevName].gameObject.SetActive(false);
         }
@@ -78,11 +79,21 @@ public class MultiScanManager : MonoBehaviour
         foreach (var curImages in arObjects)
         {
             Debug.Log(curImages.Key);
-        }
-        Debug.Log(arObjects.ToString());
+        }*/
         arObjects[trackedImage.referenceImage.name].gameObject.SetActive(true);
         arObjects[trackedImage.referenceImage.name].transform.position = trackedImage.transform.position;
         arObjects[trackedImage.referenceImage.name].transform.rotation = trackedImage.transform.rotation;
         prevName = trackedImage.referenceImage.name;
+    }
+
+    public void DisableTrackedImageManager()
+    {
+        imageManager.enabled = false;
+    }
+
+    public void EnableTrackedImageManager()
+    {
+        imageManager.enabled = true;
+        arObjects.Clear();
     }
 }
