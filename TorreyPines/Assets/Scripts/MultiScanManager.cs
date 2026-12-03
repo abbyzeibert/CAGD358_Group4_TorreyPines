@@ -75,6 +75,10 @@ public class MultiScanManager : MonoBehaviour
             arObjects[prevName].gameObject.SetActive(false);
         }
         Debug.Log("Objects!!:");
+        foreach (var curImages in arObjects)
+        {
+            Debug.Log(curImages.Key);
+        }
         Debug.Log(arObjects.ToString());
         arObjects[trackedImage.referenceImage.name].gameObject.SetActive(true);
         arObjects[trackedImage.referenceImage.name].transform.position = trackedImage.transform.position;
