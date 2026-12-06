@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
+using UnityEngine.UI;
 public class MultiScanManager : MonoBehaviour
 {
     //prefabs to scan
@@ -10,7 +11,8 @@ public class MultiScanManager : MonoBehaviour
 
     //ARTrackedImageManager reference
     private ARTrackedImageManager imageManager;
-    private string prevName = "None";
+    private bool shouldScan = true;
+    public Button backButton;
 
     //Dictionary to reference spawned prefabs with tracked image name
     private Dictionary<string, GameObject> arObjects;
@@ -45,18 +47,29 @@ public class MultiScanManager : MonoBehaviour
     //update traccked images and prefabs
     private void OnImagesTrackedChanged(ARTrackablesChangedEventArgs<ARTrackedImage> eventArgs)
     {
-        foreach (var trackedImage in eventArgs.added)
+        if (shouldScan)
         {
-            UpdateTrackedImage(trackedImage);
+            foreach (var trackedImage in eventArgs.added)
+            {
+                UpdateTrackedImage(trackedImage);
+            }
+            foreach (var trackedImage in eventArgs.updated)
+            {
+                UpdateTrackedImage(trackedImage);
+            }
+            /*foreach (ARTrackedImage trackedImage in eventArgs.added)
+            {
+               UpdateTrackedImage(trackedImage);
+            }*/
         }
-        foreach (var trackedImage in eventArgs.updated)
+        else if (backButton.IsActive() == false)
         {
-            UpdateTrackedImage(trackedImage);
+            foreach (var trackedImage in eventArgs.added)
+            {
+                RemoveScannedAnimal(trackedImage);
+            }
+            shouldScan = true;
         }
-        /*foreach (ARTrackedImage trackedImage in eventArgs.added)
-        {
-           UpdateTrackedImage(trackedImage);
-        }*/
     }
     private void UpdateTrackedImage(ARTrackedImage trackedImage)
     {
@@ -83,17 +96,12 @@ public class MultiScanManager : MonoBehaviour
         arObjects[trackedImage.referenceImage.name].gameObject.SetActive(true);
         arObjects[trackedImage.referenceImage.name].transform.position = trackedImage.transform.position;
         arObjects[trackedImage.referenceImage.name].transform.rotation = trackedImage.transform.rotation;
-        prevName = trackedImage.referenceImage.name;
+        shouldScan = false;
+        backButton.enabled = true;
     }
 
-    public void DisableTrackedImageManager()
+    public void RemoveScannedAnimal(ARTrackedImage trackedImage)
     {
-        imageManager.enabled = false;
-    }
-
-    public void EnableTrackedImageManager()
-    {
-        imageManager.enabled = true;
-        arObjects.Clear();
+        arObjects[trackedImage.referenceImage.name].gameObject.SetActive(false);
     }
 }
