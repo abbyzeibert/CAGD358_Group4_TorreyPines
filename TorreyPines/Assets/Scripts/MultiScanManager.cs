@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
@@ -23,7 +24,7 @@ public class MultiScanManager : MonoBehaviour
     //Initialization and references assigning
     private void Start()
     {
-        imageManager = gameObject.AddComponent<ARTrackedImageManager>();
+        //imageManager = gameObject.AddComponent<ARTrackedImageManager>();
         imageManager.enabled = true;
         imageManager.referenceLibrary = imageLibrary;
         if (imageManager == null) return;
@@ -122,9 +123,17 @@ public class MultiScanManager : MonoBehaviour
             prefabsToSpawn.Value.gameObject.SetActive(false);
         }
         Destroy(imageManager);
+        StartCoroutine(AddTrackedImageManager());
+    }
+
+    public IEnumerator AddTrackedImageManager()
+    {
+        yield return new WaitForSeconds(0.1f);
         imageManager = gameObject.AddComponent<ARTrackedImageManager>();
         imageManager.enabled = true;
         imageManager.referenceLibrary = imageLibrary;
+        imageManager.trackablesChanged.AddListener(OnImagesTrackedChanged);
+        arObjects = new Dictionary<string, GameObject>();
         shouldScan = true;
     }
 

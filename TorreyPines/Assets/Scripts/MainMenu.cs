@@ -7,7 +7,7 @@ public class MainMenu : MonoBehaviour
 
     public void OpenScanner()
     {
-        SceneManager.LoadScene("TutorialScene");
+        SceneManager.LoadScene("NewButtonScene");
     }
 
     public void QuitGame()

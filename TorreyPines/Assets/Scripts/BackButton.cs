@@ -6,7 +6,7 @@ public class BackButton : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        manager = GameObject.Find("XR Origin (AR Rig)").GetComponent<MultiScanManager>();
+        manager = GameObject.Find("XR Origin (Mobile AR)").GetComponent<MultiScanManager>();
     }
 
     public void PressedBack()
