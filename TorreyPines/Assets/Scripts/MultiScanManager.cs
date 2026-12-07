@@ -4,13 +4,16 @@ using System.Collections.Generic;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using UnityEngine.UI;
+using Unity.Scripting.LifecycleManagement;
 public class MultiScanManager : MonoBehaviour
 {
     //prefabs to scan
     [SerializeField] List<GameObject> prefabsToSpawn = new List<GameObject>();
 
     //ARTrackedImageManager reference
-    private ARTrackedImageManager imageManager;
+    //public ARTrackedImageManager imageManager;
+    public ARTrackedImageManager imageManager;
+    public XRReferenceImageLibrary imageLibrary;
     private bool shouldScan = true;
     public Button backButton;
 
@@ -20,7 +23,9 @@ public class MultiScanManager : MonoBehaviour
     //Initialization and references assigning
     private void Start()
     {
-        imageManager = gameObject.GetComponent<ARTrackedImageManager>();
+        imageManager = gameObject.AddComponent<ARTrackedImageManager>();
+        imageManager.enabled = true;
+        imageManager.referenceLibrary = imageLibrary;
         if (imageManager == null) return;
         imageManager.trackablesChanged.AddListener(OnImagesTrackedChanged);
         arObjects = new Dictionary<string, GameObject>();
@@ -62,14 +67,23 @@ public class MultiScanManager : MonoBehaviour
                UpdateTrackedImage(trackedImage);
             }*/
         }
-        else if (backButton.IsActive() == false)
+        /*else if (backButton.IsActive() == false)
         {
             foreach (var trackedImage in eventArgs.added)
             {
                 RemoveScannedAnimal(trackedImage);
             }
+            foreach (var trackedImage in eventArgs.updated)
+            {
+                RemoveScannedAnimal(trackedImage);
+            }
+            foreach (var trackedImage in eventArgs.removed)
+            {
+                RemoveScannedAnimal(trackedImage.Value);
+            }
+            RemoveScannedAnimal();
             shouldScan = true;
-        }
+        }*/
     }
     private void UpdateTrackedImage(ARTrackedImage trackedImage)
     {
@@ -97,11 +111,25 @@ public class MultiScanManager : MonoBehaviour
         arObjects[trackedImage.referenceImage.name].transform.position = trackedImage.transform.position;
         arObjects[trackedImage.referenceImage.name].transform.rotation = trackedImage.transform.rotation;
         shouldScan = false;
-        backButton.enabled = true;
+        //backButton.gameObject.SetActive(true);
     }
 
-    public void RemoveScannedAnimal(ARTrackedImage trackedImage)
+    public void RemoveScannedAnimal()
     {
-        arObjects[trackedImage.referenceImage.name].gameObject.SetActive(false);
+        //arObjects[trackedImage.referenceImage.name].gameObject.SetActive(false);
+        foreach (var prefabsToSpawn in arObjects)
+        {
+            prefabsToSpawn.Value.gameObject.SetActive(false);
+        }
+        Destroy(imageManager);
+        imageManager = gameObject.AddComponent<ARTrackedImageManager>();
+        imageManager.enabled = true;
+        imageManager.referenceLibrary = imageLibrary;
+        shouldScan = true;
+    }
+
+    private void Update()
+    {
+        imageManager.enabled = true;      
     }
 }
