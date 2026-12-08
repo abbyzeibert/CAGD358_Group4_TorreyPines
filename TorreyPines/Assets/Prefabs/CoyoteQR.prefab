@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6173147264675607098}
   - component: {fileID: -7002259592800659968}
   - component: {fileID: 5133995304871368386}
+  - component: {fileID: 8078844568013038432}
   m_Layer: 0
   m_Name: CoyoteQR
   m_TagString: Untagged
@@ -158,6 +159,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0c48afc8bb23404dbbc761cf97f09e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackButton
+--- !u!114 &8078844568013038432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2547052561348946422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7abf58f5b0954c24fb47983beee7e317, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  tutorialScreen: {fileID: 0}
 --- !u!1 &3021533728985498744
 GameObject:
   m_ObjectHideFlags: 0
@@ -462,6 +476,18 @@ MonoBehaviour:
       - m_Target: {fileID: 5133995304871368386}
         m_TargetAssemblyTypeName: BackButton, Assembly-CSharp
         m_MethodName: PressedBack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8078844568013038432}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: OpenScanner
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
