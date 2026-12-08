@@ -47,3 +47,23 @@ MonoBehaviour:
     m_SpecifySize: 0
     m_Name: Cottontail_RabbitQR
     m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5419256480558292130
+      m_GuidHigh: 8815192829303571866
+    m_SerializedTextureGuid:
+      m_GuidLow: 13309415119397901081
+      m_GuidHigh: 7285349255506009913
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: SkunkQR
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5375054757782695989
+      m_GuidHigh: 2825937618691955095
+    m_SerializedTextureGuid:
+      m_GuidLow: 11976448298674633364
+      m_GuidHigh: 11049297218140401146
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: California_QuailQR
+    m_Texture: {fileID: 0}
