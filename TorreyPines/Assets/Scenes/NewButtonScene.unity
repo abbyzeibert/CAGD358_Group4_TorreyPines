@@ -921,6 +921,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1755781482}
   - component: {fileID: 1755781481}
+  - component: {fileID: 1755781483}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -1008,6 +1009,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &1755781483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755781480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1823870706
 GameObject:
   m_ObjectHideFlags: 0
@@ -1124,6 +1154,8 @@ MonoBehaviour:
   - {fileID: 2547052561348946422, guid: e3d163ee7808828459595ec926093cee, type: 3}
   - {fileID: 4344330672232667190, guid: dace66208c859b94f98b4e5ee534d5c1, type: 3}
   - {fileID: 5632753493470877885, guid: a11e64ad19603c24199e0b9e23883b41, type: 3}
+  - {fileID: 7664119881199041091, guid: 6e923d0346fd1c44d92853240b1b18b7, type: 3}
+  - {fileID: 2057180056350485348, guid: bee601fbfd798444abf32b35d8b5aac0, type: 3}
   imageManager: {fileID: 2052655800}
   imageLibrary: {fileID: 11400000, guid: e9bfce5ea60e3894483fae40eb674a2f, type: 2}
   backButton: {fileID: 1121471763}
