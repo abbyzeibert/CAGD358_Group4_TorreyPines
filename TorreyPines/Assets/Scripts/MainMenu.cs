@@ -24,4 +24,9 @@ public class MainMenu : MonoBehaviour
     {
         tutorialScreen.SetActive(false);
     }
+
+    public void BackToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }
